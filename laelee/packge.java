@@ -100,7 +100,46 @@ public class packge {
     } // TELA INICIAL ONDE TEM AS OPÇÕES
 
     static void telaDashboard(){
-        System.out.println("DASHBOARD");
+        System.out.println( "+====================================================================================================================+\n" +
+                            "|                                                       DASHBOARD                                                    |\n" +
+                            "+====================================================================================================================+\n" +
+                            "|                                                                                                                    |\n" +
+                            "| RESUMO DO ESTOQUE                                                                                                  |\n" +
+                            "|                                                                                                                    |\n" +
+                            "| Produtos cadastrados: 32 Quantidade total: 157                                                                     |\n" +
+                            "| Valor total do estoque: R$ 48.750,00 Produtos disponíveis: 27                                                      |\n" +
+                            "|                                                                                                                    |\n" +
+                            "+--------------------------------------------------------------------------------------------------------------------+\n" +
+                            "|                                                                                                                    |\n" +
+                            "| MOVIMENTAÇÕES                                                                                                      |\n" +
+                            "|                                                                                                                    |\n" +
+                            "| Entradas hoje: 12 Saídas hoje: 8                                                                                   |\n" +
+                            "| Entradas no mês: 47 Saídas no mês: 31                                                                              |\n" +
+                            "|                                                                                                                    |\n" +
+                            "+--------------------------------------------------------------------------------------------------------------------+\n" +
+                            "|                                                                                                                    |\n" +
+                            "| ALERTAS                                                                                                            |\n" +
+                            "|                                                                                                                    |\n" +
+                            "| Produtos com estoque baixo: 5 Produtos sem estoque: 2                                                              |\n" +
+                            "|                                                                                                                    |\n" +
+                            "+--------------------------------------------------------------------------------------------------------------------+\n" +
+                            "|                                                                                                                    |\n" +
+                            "| TRIBUTAÇÃO                                                                                                         |\n" +
+                            "|                                                                                                                    |\n" +
+                            "| II estimado: R$ 3.420,00 IPI estimado: R$ 2.180,00                                                                 |\n" +
+                            "| Total estimado: R$ 5.600,00                                                                                        |\n" +
+                            "|                                                                                                                    |\n" +
+                            "+--------------------------------------------------------------------------------------------------------------------+\n" +
+                            "|                                                                                                                    |\n" +
+                            "| [0] Voltar ao menu principal                                                                                       |\n" +
+                            "|                                                                                                                    |\n" +
+                            "+====================================================================================================================+" );
+                Scanner entrada = new Scanner(System.in);
+                int voltar = entrada.nextInt();
+                switch (voltar){
+                    case 0: telaInicio();break;
+                    default: System.out.println("PERMANECENDO");
+                }
     }
 
     static void telaListar() {
