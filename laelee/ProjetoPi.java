@@ -1,8 +1,7 @@
-package laelee;
 import java.util.Scanner;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-public class packge {
+public class ProjetoPi {
     public static void main (String[]args){
         Scanner entrada = new Scanner(System.in);
         int escolha;
@@ -178,6 +177,5 @@ public class packge {
     static void telaExcluir(){
         System.out.println("Excluir");
     }
-
 }
 
