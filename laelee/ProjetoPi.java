@@ -4,6 +4,8 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.InputMismatchException;
+import java.io.FileWriter;
+import java.io.IOException;
 
 public class ProjetoPi {
 
@@ -74,9 +76,8 @@ public class ProjetoPi {
                     break;
 
                 case 3:
-                    // Funcionalidade que será implementada futuramente.
-                    System.out.println("Funcionalidade em desenvolvimento.");
-                    break;
+                exportarCSV();
+                break;
 
                 case 0:
                     // Encerra o funcionamento do menu.
@@ -254,6 +255,9 @@ public class ProjetoPi {
         System.out.printf("II estimado: R$ %.2f%n", II_total);
         System.out.printf("IPI estimado: R$ %.2f%n", IPI_total);
         System.out.printf("Total de impostos: R$ %.2f%n", totalEstimado);
+
+        //alertas de estoque
+        verificarAlertas();
     }
 
 
@@ -885,4 +889,99 @@ public class ProjetoPi {
         // Informa que a alteração foi concluída.
         System.out.println("Produto alterado com sucesso!");
     }
+
+
+public static void exportarCSV() {
+
+    // Verifica se existem produtos cadastrados.
+    if (produtos.isEmpty()) {
+        System.out.println("Nenhum produto cadastrado para exportar.");
+        return;
+    }
+
+    // Nome do arquivo que será criado.
+    String arquivo = "estoque.csv";
+
+    /*
+     * TRY-WITH-RESOURCES:
+     * Abre o arquivo para escrita e fecha automaticamente
+     * quando o bloco termina, mesmo se ocorrer um erro.
+     */
+    try (FileWriter escritor = new FileWriter(arquivo)) {
+
+        // Escreve o cabeçalho das colunas.
+        escritor.write("Nome;Categoria;NCM;Quantidade;Aquisicao;II;IPI;Custo Total;Preco de Venda\n");
+
+        // Percorre todos os produtos cadastrados.
+        for (Produto p : produtos) {
+
+            // Calcula os valores tributários.
+            double valorII = p.tributacao.calcularII(p.preco);
+            double valorIPI = p.tributacao.calcularIPI(p.preco);
+
+            double custoTotal = p.tributacao.calcularCustoTotal(p.preco);
+
+            double precoVenda = p.tributacao.calcularPrecoVenda(custoTotal, 30);
+
+            /*
+             * MONTA A LINHA DO CSV:
+             * Cada informação corresponde a uma coluna.
+             *
+             * O ponto e vírgula separa as colunas.
+             * O replace troca ponto decimal por vírgula.
+             */
+            String linha =
+                    p.nome + ";" +
+                    p.categoria + ";" +
+                    p.tributacao.ncm + ";" +
+                    p.quantidade + ";" +
+                    String.format("%.2f", p.preco).replace(".", ",") + ";" +
+                    String.format("%.2f", valorII).replace(".", ",") + ";" +
+                    String.format("%.2f", valorIPI).replace(".", ",") + ";" +
+                    String.format("%.2f", custoTotal).replace(".", ",") + ";" +
+                    String.format("%.2f", precoVenda).replace(".", ",") + "\n";
+
+            // Escreve a linha no arquivo.
+            escritor.write(linha);
+        }
+
+        System.out.println("Arquivo CSV exportado com sucesso!");
+        System.out.println("Arquivo: " + arquivo);
+
+    } catch (IOException e) {
+
+        // Exibe uma mensagem caso ocorra um erro na gravação.
+        System.out.println("Erro ao exportar CSV: " + e.getMessage());
+    }
+}
+
+public static void verificarAlertas() {
+
+    System.out.println("\n========== ALERTAS DE ESTOQUE ==========");
+
+    boolean existeAlerta = false;
+
+    for (Produto p : produtos) {
+
+        if (p.quantidade == 0) {
+
+            System.out.println("[ESGOTADO] " + p.nome);
+            existeAlerta = true;
+
+        } else if (p.quantidade <= 5) {
+
+            System.out.println("[ESTOQUE BAIXO] " + p.nome +
+                    " | Quantidade: " + p.quantidade);
+
+            existeAlerta = true;
+        }
+    }
+
+    if (!existeAlerta) {
+        System.out.println("Nenhum alerta de estoque no momento.");
+    }
+
+    System.out.println("========================================");
+}
+
 }
