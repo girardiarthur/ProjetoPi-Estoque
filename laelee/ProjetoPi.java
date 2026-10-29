@@ -27,6 +27,7 @@ public class ProjetoPi {
 
         double valor_total_estoque, II_estimado, IPI_estimado, total_estimado,II_total, IPI_total, soma_total;
 
+        //INICIO DO CÓDIGO  
         Scanner entrada = new Scanner(System.in);
         int escolha;
         boolean continuar = true;
@@ -80,57 +81,72 @@ public class ProjetoPi {
         "                                                                                                                    \n" +
         "+====================================================================================================================+"
 );
-                int voltar = entrada.nextInt();
-                switch (voltar){
+                int voltar1 = entrada.nextInt();
+                switch (voltar1){
                     case 0: telaInicio();break;
                     default: System.out.println("PERMANECENDO");
                     break;}
-                    break;
-                case 2:
-                    //tela listar
+
                 
-                    break;
+                case 2: //tela listar
+                    System.out.println(
+        "+====================================================================================================================+\n" +
+        "|                                                 GERENCIAMENTO DE PRODUTOS                                          |\n" +
+        "+====================================================================================================================+\n" +
+        "|                                                                                                                    |\n" +
+        "|                                                  MENU DE PRODUTOS                                                  |\n" +
+        "|                                                                                                                    |\n" +
+        "|                                                                                                                    |\n" +
+        "|                                               [1] LISTAR PRODUTOS                                                  |\n" +
+        "|                                                                                                                    |\n" +
+        "|                                               [2] CADASTRAR PRODUTO                                                |\n" +
+        "|                                                                                                                    |\n" +
+        "|                                               [3] BUSCAR PRODUTO                                                   |\n" +
+        "|                                                                                                                    |\n" +
+        "|                                               [4] EXCLUIR PRODUTO                                                  |\n" +
+        "|                                                                                                                    |\n" +
+        "|                                                                                                                    |\n" +
+        "+--------------------------------------------------------------------------------------------------------------------+\n" +
+        "|                                                                                                                    |\n" +
+        "|                                           [0] VOLTAR AO MENU PRINCIPAL                                             |\n" +
+        "|                                                                                                                    |\n" +
+        "+====================================================================================================================+"
+);
+                int opcao_produto = entrada.nextInt();
+                switch (opcao_produto){
 
+                    case 0: telaInicio();
+                    break;
+                    default: System.out.println("PERMANECENDO");
+                    break;
+                    case 1:
+                        System.out.println("listar");
+                        break;
+
+                    case 2:
+                        System.out.println("cadastrar");
+                        break;
+
+                    case 3:
+                        System.out.println("buscar");
+                        break;
+
+                    case 4:
+                        System.out.println("excluir");
+                        break;    }
+                    
                 case 3:
-                    telaCadastrar();
-                    continuar = false;
-                    break;
-
-                case 4:
-                    telaBuscar();
-                    continuar = false;
-                    break;
-
-                case 5:
-                    telaAlterar();
-                    continuar = false;
-                    break;
-
-                case 6:
-                    telaExcluir();
-                    continuar = false;
-                    break;
-
-                case 7:
-                    telaMovimentar();
-                    continuar = false;
-                    break;
-
-                case 8:
-                    telaAlerta();
-                    continuar = false;
-                    break;
-
-                case 9:
-                    telaCSV();
-                    continuar = false;
+                    System.out.println("Exportar CSV");
                     break;
 
                 default:
-                    System.out.println("ERRO! DIGITE UMA OPÇÃO DA TABELA!");
-            }
-        }while (continuar);
-    }
+                    System.out.println("Opção inválida. Tente novamente.");
+                    break;    
+                }
+            }while (continuar);
+        }
+
+                    
 
 
     //TELAS
@@ -147,13 +163,7 @@ public class ProjetoPi {
                 "|                                                                                                                    |\n" +
                 "|   [1] Dashboard                                                                                                    |\n" +
                 "|   [2] Listar produtos                                                                                              |\n" +
-                "|   [3] Cadastrar produtos                                                                                           |\n" +
-                "|   [4] Buscar Produto                                                                                               |\n" +
-                "|   [5] Alterar produto                                                                                              |\n" +
-                "|   [6] Excluir produto                                                                                              |\n" +
-                "|   [7] Movimentar estoque (entrada/ saida)                                                                          |\n" +
-                "|   [8] Alerta de estoque                                                                                            |\n" +
-                "|   [9] Exportar CSV                                                                                                 |\n" +
+                "|   [3] Exportar CSV                                                                                                 |\n" +
                 "|                                                                                                                    |\n" +
                 "|   [0] Sair                                                                                                         |\n" +
                 "|                                                                                                                    |\n" +
@@ -203,26 +213,6 @@ public class ProjetoPi {
         System.out.println("listar");
     }
 
-    static void telaCadastrar() {
-        System.out.println("cadastrar");
-    }
-
-    static void telaBuscar() {
-        System.out.println("Buscar");
-    }
-
-    static void telaAlterar() {
-        System.out.println("Alterar");
-    }
-
-    static void telaMovimentar() {
-        System.out.println("Movimentar");
-    }
-
-    static void telaAlerta() {
-        System.out.println("Alerta");
-    }
-
     static void telaCSV() {
         System.out.println("Exportar CSV");
     }
@@ -230,9 +220,5 @@ public class ProjetoPi {
     static void telaSair() {
         System.out.println("Saindo do sistema...");
         System.exit(0);
-    }
-
-    static void telaExcluir(){
-        System.out.println("Excluir");
     }
 }
