@@ -3,6 +3,30 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 public class ProjetoPi {
     public static void main (String[]args){
+        //VARIAVEIS DE TRIBUTAÇÃO
+        final double placa_maeII = 0.108;
+        final double placa_maeIPI = 0.15;
+        final double memoria_ramII = 0.108;
+        final double memoria_ramIPI = 0.15;
+        final double ssdII = 0.108;
+        final double ssdIPI = 0.975;
+        final double hdII = 0.72;
+        final double hdIPI = 0.65;
+        final double gabineteII = 0.108;
+        final double gabineteIPI = 0.65;
+        final double coolerII = 0.126;
+        final double coolerIPI = 0;
+        final double fonteII = 0.126;
+        final double fonteIPI = 0.975;
+        final double processadorII = 0;
+        final double processadorIPI = 1.3;
+
+        //VARIAVEIS DE ESTOQUE
+        int estoque_placa_mae, estoque_memoria_ram, estoque_ssd, estoque_hd, estoque_gabinete, estoque_cooler, estoque_fonte, estoque_processador,
+            estoque_total, produtos_cadastrados, quantidade_total, produtos_disponiveis, estoque_baixo, estoque_vazio;
+
+        double valor_total_estoque, II_estimado, IPI_estimado, total_estimado,II_total, IPI_total, soma_total;
+
         Scanner entrada = new Scanner(System.in);
         int escolha;
         boolean continuar = true;
@@ -12,18 +36,59 @@ public class ProjetoPi {
 
             switch (escolha) {
                 case 0:
-                    telaSair();
+                            System.out.println("Saindo do sistema...");
+                    System.exit(0);
                     continuar = false;
                     break;
 
                 case 1:
-                    telaDashboard();
-                    continuar = false;
+                    produtos_cadastrados = 0; // quantidade de produtos cadastrados no estoque
+                    quantidade_total = 0; // quantidade total de produtos no estoque
+                    produtos_disponiveis = 0; //produtos disponiveis no estoque
+                    estoque_baixo = 0; // produtos com estoque baixo
+                    estoque_vazio = 0; // produtos em falta
+                    valor_total_estoque = 0.0; // soma de todos os valores do estoque
+                    II_total = 0.0; // II sobre todos os produtos do estoque
+                    IPI_total = 0.0;// IPI sobre todos os produtos do estoque
+                    total_estimado = II_total + IPI_total;// soma do II e IPI sobre todos os produtos do estoque
+                    System.out.println(
+        "+====================================================================================================================+\n" +
+        "|                                                     DASHBOARD                                                      |\n" +
+        "+====================================================================================================================+\n" +
+        "                                                                                                                    \n" +
+        "                                               RESUMO DO ESTOQUE                                                    \n" +
+        "                                                                                                                    \n" +
+        "                          Produtos cadastrados: " + produtos_cadastrados + "              Quantidade total: " + quantidade_total + "   \n" +
+        "                          Valor total do estoque: R$ " + valor_total_estoque + "      Produtos disponíveis: " + produtos_disponiveis + "                 \n" +
+        "                                                                                                                    \n" +
+        "+--------------------------------------------------------------------------------------------------------------------+\n" +
+        "                                                                                                                    \n" +
+        "                                                       ALERTAS                                                      \n" +
+        "                                                                                                                    \n" +
+        "                        Produtos com estoque baixo: " + estoque_baixo + "          Produtos sem estoque: " + estoque_vazio + "       \n" +
+        "                                                                                                                    \n" +
+        "+--------------------------------------------------------------------------------------------------------------------+\n" +
+        "                                                                                                                    \n" +
+        "                                                     TRIBUTAÇÃO                                                     \n" +
+        "                                                                                                                    \n" +
+        "                           II total: R$ " + II_total + "              IPI total: R$ " + IPI_total + "                                     \n" +
+        "                                          Total estimado: R$ " + total_estimado + "                                               \n" +
+        "                                                                                                                    \n" +
+        "+--------------------------------------------------------------------------------------------------------------------+\n" +
+        "                                                                                                                    \n" +
+        "                                           [0] Voltar ao menu principal                                             \n" +
+        "                                                                                                                    \n" +
+        "+====================================================================================================================+"
+);
+                int voltar = entrada.nextInt();
+                switch (voltar){
+                    case 0: telaInicio();break;
+                    default: System.out.println("PERMANECENDO");
+                    break;}
                     break;
-
                 case 2:
-                    telaListar();
-                    continuar = false;
+                    //tela listar
+                
                     break;
 
                 case 3:
@@ -69,7 +134,7 @@ public class ProjetoPi {
 
 
     //TELAS
-    static void telaInicio(){
+      static void telaInicio(){
         String data = LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
 
         System.out.println("+====================================================================================================================+\n" +
@@ -98,22 +163,15 @@ public class ProjetoPi {
 
     } // TELA INICIAL ONDE TEM AS OPÇÕES
 
-    static void telaDashboard(){
+    /*static void telaDashboard(){ // inutilizado
         System.out.println( "+====================================================================================================================+\n" +
                             "|                                                       DASHBOARD                                                    |\n" +
                             "+====================================================================================================================+\n" +
                             "|                                                                                                                    |\n" +
                             "| RESUMO DO ESTOQUE                                                                                                  |\n" +
                             "|                                                                                                                    |\n" +
-                            "| Produtos cadastrados: 32 Quantidade total: 157                                                                     |\n" +
+                            "| Produtos cadastrados: " + produtos_cadastrados + " Quantidade total: 157                                                                     |\n" +
                             "| Valor total do estoque: R$ 48.750,00 Produtos disponíveis: 27                                                      |\n" +
-                            "|                                                                                                                    |\n" +
-                            "+--------------------------------------------------------------------------------------------------------------------+\n" +
-                            "|                                                                                                                    |\n" +
-                            "| MOVIMENTAÇÕES                                                                                                      |\n" +
-                            "|                                                                                                                    |\n" +
-                            "| Entradas hoje: 12 Saídas hoje: 8                                                                                   |\n" +
-                            "| Entradas no mês: 47 Saídas no mês: 31                                                                              |\n" +
                             "|                                                                                                                    |\n" +
                             "+--------------------------------------------------------------------------------------------------------------------+\n" +
                             "|                                                                                                                    |\n" +
@@ -140,7 +198,7 @@ public class ProjetoPi {
                     default: System.out.println("PERMANECENDO");
                 }
     }
-
+*/
     static void telaListar() {
         System.out.println("listar");
     }
@@ -178,4 +236,3 @@ public class ProjetoPi {
         System.out.println("Excluir");
     }
 }
-
