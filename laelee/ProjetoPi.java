@@ -32,6 +32,8 @@ public class ProjetoPi {
         int escolha;
         boolean continuar = true;
         telaInicio();
+
+        // INICIO DO PROGRAMA
         do { // ESSE DO É PRA N RESETAR O PROGRAMA EM CASO DE ERRO, PERMITE Q TENTE VARIAS VEZES UMA OPÇÃO ATÉ ACERTAR
             escolha = entrada.nextInt();
 
@@ -172,50 +174,6 @@ public class ProjetoPi {
 
 
     } // TELA INICIAL ONDE TEM AS OPÇÕES
-
-    /*static void telaDashboard(){ // inutilizado
-        System.out.println( "+====================================================================================================================+\n" +
-                            "|                                                       DASHBOARD                                                    |\n" +
-                            "+====================================================================================================================+\n" +
-                            "|                                                                                                                    |\n" +
-                            "| RESUMO DO ESTOQUE                                                                                                  |\n" +
-                            "|                                                                                                                    |\n" +
-                            "| Produtos cadastrados: " + produtos_cadastrados + " Quantidade total: 157                                                                     |\n" +
-                            "| Valor total do estoque: R$ 48.750,00 Produtos disponíveis: 27                                                      |\n" +
-                            "|                                                                                                                    |\n" +
-                            "+--------------------------------------------------------------------------------------------------------------------+\n" +
-                            "|                                                                                                                    |\n" +
-                            "| ALERTAS                                                                                                            |\n" +
-                            "|                                                                                                                    |\n" +
-                            "| Produtos com estoque baixo: 5 Produtos sem estoque: 2                                                              |\n" +
-                            "|                                                                                                                    |\n" +
-                            "+--------------------------------------------------------------------------------------------------------------------+\n" +
-                            "|                                                                                                                    |\n" +
-                            "| TRIBUTAÇÃO                                                                                                         |\n" +
-                            "|                                                                                                                    |\n" +
-                            "| II estimado: R$ 3.420,00 IPI estimado: R$ 2.180,00                                                                 |\n" +
-                            "| Total estimado: R$ 5.600,00                                                                                        |\n" +
-                            "|                                                                                                                    |\n" +
-                            "+--------------------------------------------------------------------------------------------------------------------+\n" +
-                            "|                                                                                                                    |\n" +
-                            "| [0] Voltar ao menu principal                                                                                       |\n" +
-                            "|                                                                                                                    |\n" +
-                            "+====================================================================================================================+" );
-                Scanner entrada = new Scanner(System.in);
-                int voltar = entrada.nextInt();
-                switch (voltar){
-                    case 0: telaInicio();break;
-                    default: System.out.println("PERMANECENDO");
-                }
-    }
-*/
-    static void telaListar() {
-        System.out.println("listar");
-    }
-
-    static void telaCSV() {
-        System.out.println("Exportar CSV");
-    }
 
     static void telaSair() {
         System.out.println("Saindo do sistema...");
