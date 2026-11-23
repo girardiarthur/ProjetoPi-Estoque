@@ -1,18 +1,17 @@
-
-import java.time.LocalDate;
-
+/*
+ * CLASSE MOVIMENTACAO
+ *
+ * Registra uma entrada ou saída de estoque (uma linha do histórico).
+ */
 public class Movimentacao {
 
-    Produto produto;
-    String tipo;
-    int quantidade;
-    LocalDate data;
+    String nomeProduto;  // guardamos só o nome, assim o histórico não depende do produto existir
+    String tipo;         // "Entrada" ou "Saída"
+    int quantidade;      // quantas unidades entraram/saíram
 
-    public Movimentacao(Produto produto, String tipo, int quantidade) {
-
-        this.produto = produto;
+    public Movimentacao(String nomeProduto, String tipo, int quantidade) {
+        this.nomeProduto = nomeProduto;
         this.tipo = tipo;
         this.quantidade = quantidade;
-        this.data = LocalDate.now();
     }
 }

@@ -1,132 +1,40 @@
-
 /*
  * CLASSE TRIBUTACAO
  *
- * Armazena as informações tributárias de um produto,
- * incluindo seu NCM e as alíquotas de II e IPI.
- *
- * Também possui métodos responsáveis pelos cálculos
- * dos impostos, custo total e preço de venda.
+ * Guarda o NCM e as alíquotas (II e IPI) de uma categoria
+ * e tem os métodos que calculam impostos, custo e preço de venda.
  */
 public class Tributacao {
 
-    /*
-     * ATRIBUTOS DA CLASSE
-     */
+    String ncm;   // código de classificação fiscal
+    double ii;    // alíquota do Imposto de Importação (10,8% = 0.108)
+    double ipi;   // alíquota do IPI (15% = 0.15)
 
-    // NCM: código utilizado para identificar a classificação fiscal do produto.
-    String ncm;
-
-    // Alíquota do Imposto de Importação.
-    // Exemplo: 10,8% é representado por 0.108.
-    double II;
-
-    // Alíquota do Imposto sobre Produtos Industrializados.
-    // Exemplo: 15% é representado por 0.15.
-    double IPI;
-
-
-    /*
-     * CONSTRUTOR
-     *
-     * É executado quando um objeto Tributacao é criado.
-     *
-     * Recebe o NCM e as alíquotas correspondentes
-     * à categoria do produto.
-     */
-    public Tributacao(String ncm, double II, double IPI) {
-
-        // Armazena o NCM recebido no atributo da classe.
+    public Tributacao(String ncm, double ii, double ipi) {
         this.ncm = ncm;
-
-        // Define a alíquota de Imposto de Importação.
-        this.II = II;
-
-        // Define a alíquota de IPI.
-        this.IPI = IPI;
+        this.ii = ii;
+        this.ipi = ipi;
     }
 
-
-    /*
-     * CALCULAR II
-     *
-     * Recebe o valor de aquisição do produto e calcula
-     * o Imposto de Importação utilizando a alíquota armazenada.
-     *
-     * RETURN:
-     * Devolve o resultado do cálculo para quem chamou o método.
-     */
+    // II = valor do produto x alíquota de II
     public double calcularII(double valorProduto) {
-
-        // Multiplica o valor do produto pela alíquota de II.
-        return valorProduto * II;
+        return valorProduto * ii;
     }
 
-
-    /*
-     * CALCULAR IPI
-     *
-     * Recebe o valor do produto e calcula o IPI.
-     *
-     * Neste modelo didático, a base de cálculo considera
-     * o valor do produto somado ao Imposto de Importação.
-     */
+    // IPI = (valor do produto + II) x alíquota de IPI
     public double calcularIPI(double valorProduto) {
-
-        /*
-         * Chama o próprio método calcularII()
-         * para obter o valor do Imposto de Importação.
-         */
         double valorII = calcularII(valorProduto);
-
-        /*
-         * Soma o valor do produto ao II e multiplica
-         * o resultado pela alíquota de IPI.
-         */
-        return (valorProduto + valorII) * IPI;
+        return (valorProduto + valorII) * ipi;
     }
 
-
-    /*
-     * CALCULAR CUSTO TOTAL
-     *
-     * Soma o valor de aquisição do produto aos impostos calculados.
-     */
+    // Custo total = produto + II + IPI
     public double calcularCustoTotal(double valorProduto) {
-
-        // Calcula o Imposto de Importação.
-        double valorII = calcularII(valorProduto);
-
-        // Calcula o IPI.
-        double valorIPI = calcularIPI(valorProduto);
-
-        // Retorna o valor do produto somado aos dois impostos.
-        return valorProduto + valorII + valorIPI;
+        return valorProduto + calcularII(valorProduto) + calcularIPI(valorProduto);
     }
 
-
-    /*
-     * CALCULAR PREÇO DE VENDA
-     *
-     * Recebe:
-     * custoTotal = custo do produto incluindo os impostos calculados.
-     * margemLucro = percentual de margem que será aplicado.
-     */
+    // Preço de venda = custo total + margem de lucro (em %)
+    // Exemplo: margem 30 -> custo x 1,30
     public double calcularPrecoVenda(double custoTotal, double margemLucro) {
-
-        /*
-         * Divide a margem por 100 para transformar
-         * o percentual em número decimal.
-         *
-         * Exemplo:
-         * 30 / 100 = 0.30
-         *
-         * Depois soma 1 para preservar o custo original
-         * e acrescentar a margem.
-         *
-         * Exemplo:
-         * 1 + 0.30 = 1.30
-         */
         return custoTotal * (1 + margemLucro / 100);
     }
 }
