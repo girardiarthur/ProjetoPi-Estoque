@@ -20,7 +20,7 @@ public class ProjetoPi {
     static ArrayList<Movimentacao> movimentacoes = new ArrayList<>();
 
     // Scanner único, usado por todos os métodos
-    static Scanner entrada = new Scanner(System.in);
+    static Scanner entrada = new Scanner(System.in, "UTF-8");
 
     // Margem de lucro (%) usada no preço de venda
     static double margemLucro = 30;
@@ -136,16 +136,17 @@ public class ProjetoPi {
     }
 
     // Lê um preço que não pode ser negativo.
-    public static double lerPreco(String mensagem) {
-        double preco = lerDecimal(mensagem);
+   public static double lerPreco(String mensagem) {
+    double preco = lerDecimal(mensagem);
 
-        while (preco < 0) {
-            System.out.println("O preço não pode ser negativo!");
-            preco = lerDecimal(mensagem);
-        }
-
-        return preco;
+    while (preco < 0 || !Double.isFinite(preco)) {
+        System.out.println("Digite um preço válido e não negativo!");
+        preco = lerDecimal(mensagem);
     }
+
+    return preco;
+}
+    
 
 
     // =====================================================
