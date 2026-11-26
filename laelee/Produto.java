@@ -1,19 +1,13 @@
-/*
- * CLASSE PRODUTO
- *
- * Representa um produto do estoque.
- * Cada objeto Produto guarda suas próprias informações.
- */
+// guarda as informações de um produto
 public class Produto {
 
     String nome;            // nome do produto
-    String categoria;       // SSD, HD, processador...
+    String categoria;       // tipo de hardware
     int quantidade;         // unidades em estoque
-    double preco;           // valor de aquisição de UMA unidade (não é o preço de venda)
-    Tributacao tributacao;  // NCM e alíquotas de impostos da categoria
+    double preco;           // preço bruto
+    Tributacao tributacao;  // impostos
 
-    // CONSTRUTOR: roda quando usamos "new Produto(...)".
-    // O "this" diferencia o atributo da classe do parâmetro de mesmo nome.
+    // O this diferencia o atributo da classe do parâmetro de mesmo nome.
     public Produto(String nome, String categoria, int quantidade, double preco, Tributacao tributacao) {
         this.nome = nome;
         this.categoria = categoria;

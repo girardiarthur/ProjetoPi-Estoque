@@ -1,14 +1,9 @@
-/*
- * CLASSE TRIBUTACAO
- *
- * Guarda o NCM e as alíquotas (II e IPI) de uma categoria
- * e tem os métodos que calculam impostos, custo e preço de venda.
- */
+// guarda as infos de impostos
 public class Tributacao {
 
-    String ncm;   // código de classificação fiscal
-    double ii;    // alíquota do Imposto de Importação (10,8% = 0.108)
-    double ipi;   // alíquota do IPI (15% = 0.15)
+    String ncm;
+    double ii;
+    double ipi;
 
     public Tributacao(String ncm, double ii, double ipi) {
         this.ncm = ncm;
@@ -32,8 +27,7 @@ public class Tributacao {
         return valorProduto + calcularII(valorProduto) + calcularIPI(valorProduto);
     }
 
-    // Preço de venda = custo total + margem de lucro (em %)
-    // Exemplo: margem 30 -> custo x 1,30
+    // Preço de venda = custo total + margem de lucro
     public double calcularPrecoVenda(double custoTotal, double margemLucro) {
         return custoTotal * (1 + margemLucro / 100);
     }

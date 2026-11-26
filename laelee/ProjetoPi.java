@@ -5,96 +5,40 @@ import java.util.InputMismatchException;
 import java.util.Scanner;
 
 /*
- * PROJETO INTEGRADOR - SISTEMA DE ESTOQUE TRIBUTÁVEL
- *
- * Programa de terminal para controlar o estoque de uma loja de hardware.
- * Calcula II, IPI, custo total e preço de venda de cada produto.
- *
- * Arquivos do projeto: ProjetoPi.java, Produto.java,
- * Tributacao.java e Movimentacao.java (todos na mesma pasta).
+ * Programa para controlar o estoque de uma loja de hardware.
+ * Calcula ii, ipi, custo total e preço de venda de cada produto.
  */
 public class ProjetoPi {
 
-    // Listas (ArrayList) que guardam os dados enquanto o programa roda
+    // Listas Arraylist que guardam os dados enquanto o programa roda como se fosse o banco de dados
     static ArrayList<Produto> produtos = new ArrayList<>();
     static ArrayList<Movimentacao> movimentacoes = new ArrayList<>();
-
     // Scanner único, usado por todos os métodos
     static Scanner entrada = new Scanner(System.in, "UTF-8");
 
-    // Margem de lucro (%) usada no preço de venda
+    // lucro de 30 nos produtos
     static double margemLucro = 30;
 
     // Até essa quantidade o estoque é considerado "baixo"
     static int limiteEstoqueBaixo = 5;
 
 
-    // =====================================================
-    // MÉTODO PRINCIPAL: mostra o menu até o usuário sair
-    // =====================================================
-    public static void main(String[] args) {
-
-        int escolha;
-
-        do {
-            System.out.println("\n======================================");
-            System.out.println("       SISTEMA DE GERENCIAMENTO");
-            System.out.println("======================================");
-            System.out.println("[1] Dashboard");
-            System.out.println("[2] Gerenciamento de produtos");
-            System.out.println("[3] Movimentações de estoque");
-            System.out.println("[4] Exportar CSV");
-            System.out.println("[0] Sair");
-
-            escolha = lerInteiro("\nEscolha: ");
-
-            switch (escolha) {
-                case 1:
-                    telaDashboard();
-                    break;
-                case 2:
-                    telaMenuProdutos();
-                    break;
-                case 3:
-                    telaMenuMovimentacoes();
-                    break;
-                case 4:
-                    exportarCSV();
-                    break;
-                case 0:
-                    System.out.println("Encerrando sistema...");
-                    break;
-                default:
-                    System.out.println("Opção inválida!");
-            }
-
-        } while (escolha != 0);
-
-        entrada.close();
-    }
-
-
-    // =====================================================
-    // MÉTODOS DE LEITURA (evitam repetir código de validação)
-    // =====================================================
-
-    // Lê um número inteiro. Se digitar letra, avisa e pergunta de novo.
+    // Lê um número inteiro. Se digitar letra, avisa e pergunta de novo o try catch segura os erros
     public static int lerInteiro(String mensagem) {
         while (true) {
             System.out.print(mensagem);
             try {
                 int numero = entrada.nextInt();
-                entrada.nextLine();   // limpa o "Enter" que sobrou no Scanner
+                entrada.nextLine();   // limpa o next int que sobrou no Scanner
                 return numero;
             } catch (InputMismatchException e) {
                 System.out.println("Digite apenas números inteiros!");
-                entrada.nextLine();   // descarta o texto inválido
+                entrada.nextLine();   // limpa o texto errado
             }
         }
     }
 
-    // Lê um número decimal (mesma ideia do método acima).
-    // Obs.: no Windows em português, digite com vírgula (ex.: 10,50).
+    // Lê um número decimal
     public static double lerDecimal(String mensagem) {
         while (true) {
             System.out.print(mensagem);
@@ -149,9 +93,7 @@ public class ProjetoPi {
     
 
 
-    // =====================================================
-    // DASHBOARD E ALERTAS
-    // =====================================================
+    //dashboard onde tem todas as informações sobre o estoque
     public static void telaDashboard() {
 
         int unidadesTotal = 0;
@@ -163,7 +105,7 @@ public class ProjetoPi {
         double totalII = 0;
         double totalIPI = 0;
 
-        // Percorre todos os produtos somando os totais
+        // soma todos os totais de todos os produtos
         for (Produto p : produtos) {
 
             unidadesTotal += p.quantidade;
@@ -173,7 +115,7 @@ public class ProjetoPi {
 
             if (p.quantidade == 0) {
                 esgotados++;
-            } else {
+            } else  {
                 disponiveis++;
                 if (p.quantidade <= limiteEstoqueBaixo) {
                     estoqueBaixo++;
@@ -181,7 +123,12 @@ public class ProjetoPi {
             }
         }
 
-        System.out.println("\n========== DASHBOARD ==========");
+        System.out.println("██████╗  █████╗ ███████╗██╗  ██╗██████╗  ██████╗  █████╗ ██████╗ ██████╗ \n" +
+                           "██╔══██╗██╔══██╗██╔════╝██║  ██║██╔══██╗██╔═══██╗██╔══██╗██╔══██╗██╔══██╗\n" +
+                           "██║  ██║███████║███████╗███████║██████╔╝██║   ██║███████║██████╔╝██║  ██║\n" +
+                           "██║  ██║██╔══██║╚════██║██╔══██║██╔══██╗██║   ██║██╔══██║██╔══██╗██║  ██║\n" +
+                           "██████╔╝██║  ██║███████║██║  ██║██████╔╝╚██████╔╝██║  ██║██║  ██║██████╔╝\n" +
+                           "╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═════╝  ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚═════╝ \n");
         System.out.println("Produtos cadastrados: " + produtos.size());
         System.out.println("Unidades em estoque: " + unidadesTotal);
         System.out.println("Produtos disponíveis: " + disponiveis);
@@ -198,7 +145,7 @@ public class ProjetoPi {
     // Mostra os produtos esgotados ou com estoque baixo
     public static void verificarAlertas() {
 
-        System.out.println("\n===== ALERTAS DE ESTOQUE =====");
+        System.out.println("\n**** ALERTAS DE ESTOQUE ****");
 
         boolean existeAlerta = false;
 
@@ -218,15 +165,24 @@ public class ProjetoPi {
     }
 
 
-    // =====================================================
-    // PRODUTOS
-    // =====================================================
     public static void telaMenuProdutos() {
 
         int escolha;
 
         do {
-            System.out.println("\n===== GERENCIAMENTO DE PRODUTOS =====");
+            System.out.println("\n ██████╗ ███████╗██████╗ ███████╗███╗   ██╗ ██████╗██╗ █████╗ ███╗   ███╗███████╗███╗   ██╗████████╗ ██████╗     ██████╗ ███████╗\n" +
+                    "██╔════╝ ██╔════╝██╔══██╗██╔════╝████╗  ██║██╔════╝██║██╔══██╗████╗ ████║██╔════╝████╗  ██║╚══██╔══╝██╔═══██╗    ██╔══██╗██╔════╝\n" +
+                    "██║  ███╗█████╗  ██████╔╝█████╗  ██╔██╗ ██║██║     ██║███████║██╔████╔██║█████╗  ██╔██╗ ██║   ██║   ██║   ██║    ██║  ██║█████╗  \n" +
+                    "██║   ██║██╔══╝  ██╔══██╗██╔══╝  ██║╚██╗██║██║     ██║██╔══██║██║╚██╔╝██║██╔══╝  ██║╚██╗██║   ██║   ██║   ██║    ██║  ██║██╔══╝  \n" +
+                    "╚██████╔╝███████╗██║  ██║███████╗██║ ╚████║╚██████╗██║██║  ██║██║ ╚═╝ ██║███████╗██║ ╚████║   ██║   ╚██████╔╝    ██████╔╝███████╗\n" +
+                    " ╚═════╝ ╚══════╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═══╝ ╚═════╝╚═╝╚═╝  ╚═╝╚═╝     ╚═╝╚══════╝╚═╝  ╚═══╝   ╚═╝    ╚═════╝     ╚═════╝ ╚══════╝\n" +
+                    "                                                                                                                                 \n" +
+                    "██████╗ ██████╗  ██████╗ ██████╗ ██╗   ██╗████████╗ ██████╗ ███████╗                                                             \n" +
+                    "██╔══██╗██╔══██╗██╔═══██╗██╔══██╗██║   ██║╚══██╔══╝██╔═══██╗██╔════╝                                                             \n" +
+                    "██████╔╝██████╔╝██║   ██║██║  ██║██║   ██║   ██║   ██║   ██║███████╗                                                             \n" +
+                    "██╔═══╝ ██╔══██╗██║   ██║██║  ██║██║   ██║   ██║   ██║   ██║╚════██║                                                             \n" +
+                    "██║     ██║  ██║╚██████╔╝██████╔╝╚██████╔╝   ██║   ╚██████╔╝███████║                                                             \n" +
+                    "╚═╝     ╚═╝  ╚═╝ ╚═════╝ ╚═════╝  ╚═════╝    ╚═╝    ╚═════╝ ╚══════╝   \n");
             System.out.println("[1] Listar produtos");
             System.out.println("[2] Cadastrar produto");
             System.out.println("[3] Buscar produto");
@@ -262,8 +218,7 @@ public class ProjetoPi {
         } while (escolha != 0);
     }
 
-    // Devolve o NCM e as alíquotas da categoria.
-    // Se a categoria não existir, devolve null.
+    // declara o ncm e os impostos
     public static Tributacao definirTributacao(String categoria) {
 
         switch (categoria.trim().toLowerCase()) {
@@ -293,8 +248,7 @@ public class ProjetoPi {
         }
     }
 
-    // Procura um produto pelo nome (ignora maiúsculas/minúsculas).
-    // Devolve o produto ou null se não achar.
+    // busca um produto pelo nome
     public static Produto buscarPorNome(String nome) {
 
         for (Produto p : produtos) {
@@ -306,7 +260,7 @@ public class ProjetoPi {
         return null;
     }
 
-    // Mostra todos os dados de UM produto, com os impostos calculados
+    // mostra todas as informações de um produto
     public static void mostrarProduto(Produto p) {
 
         double valorII = p.tributacao.calcularII(p.preco);
@@ -327,7 +281,7 @@ public class ProjetoPi {
 
     public static void cadastrarProduto() {
 
-        System.out.println("\n===== CADASTRAR PRODUTO =====");
+        System.out.println("\n      CADASTRAR PRODUTO      ");
 
         String nome = lerTexto("Nome do produto: ");
 
@@ -362,7 +316,7 @@ public class ProjetoPi {
 
     public static void listarProdutos() {
 
-        System.out.println("\n===== LISTA DE PRODUTOS =====");
+        System.out.println("\n       LISTA DE PRODUTOS      ");
 
         if (produtos.isEmpty()) {
             System.out.println("Nenhum produto cadastrado.");
@@ -377,7 +331,7 @@ public class ProjetoPi {
 
     public static void buscarProduto() {
 
-        System.out.println("\n===== BUSCAR PRODUTO =====");
+        System.out.println("\n      BUSCAR PRODUTO      ");
 
         String nome = lerTexto("Digite o nome do produto: ");
         Produto p = buscarPorNome(nome);
@@ -392,7 +346,7 @@ public class ProjetoPi {
 
     public static void alterarProduto() {
 
-        System.out.println("\n===== ALTERAR PRODUTO =====");
+        System.out.println("\n      ALTERAR PRODUTO      ");
 
         String nome = lerTexto("Digite o nome do produto: ");
         Produto p = buscarPorNome(nome);
@@ -456,7 +410,7 @@ public class ProjetoPi {
 
     public static void excluirProduto() {
 
-        System.out.println("\n===== EXCLUIR PRODUTO =====");
+        System.out.println("\n     EXCLUIR PRODUTO     ");
 
         String nome = lerTexto("Digite o nome do produto: ");
         Produto p = buscarPorNome(nome);
@@ -467,7 +421,7 @@ public class ProjetoPi {
         }
 
         System.out.println("\nProduto: " + p.nome + " | Quantidade: " + p.quantidade);
-        String confirmacao = lerTexto("Deseja realmente excluir? (S/N): ");
+        String confirmacao = lerTexto("Deseja realmente excluir? (s/n): ");
 
         if (confirmacao.equalsIgnoreCase("S")) {
             produtos.remove(p);
@@ -477,16 +431,25 @@ public class ProjetoPi {
         }
     }
 
-
-    // =====================================================
-    // MOVIMENTAÇÕES DE ESTOQUE
-    // =====================================================
+// movimentacao do estoque( entrada e saida) saida n pode ser maior q o estoque
     public static void telaMenuMovimentacoes() {
 
         int escolha;
 
         do {
-            System.out.println("\n===== MOVIMENTAÇÕES DE ESTOQUE =====");
+            System.out.println("\n███╗   ███╗ ██████╗ ██╗   ██╗██╗███╗   ███╗███████╗███╗   ██╗████████╗ █████╗  ██████╗ █████╗  ██████╗ \n" +
+                    "████╗ ████║██╔═══██╗██║   ██║██║████╗ ████║██╔════╝████╗  ██║╚══██╔══╝██╔══██╗██╔════╝██╔══██╗██╔═══██╗\n" +
+                    "██╔████╔██║██║   ██║██║   ██║██║██╔████╔██║█████╗  ██╔██╗ ██║   ██║   ███████║██║     ███████║██║   ██║\n" +
+                    "██║╚██╔╝██║██║   ██║╚██╗ ██╔╝██║██║╚██╔╝██║██╔══╝  ██║╚██╗██║   ██║   ██╔══██║██║     ██╔══██║██║   ██║\n" +
+                    "██║ ╚═╝ ██║╚██████╔╝ ╚████╔╝ ██║██║ ╚═╝ ██║███████╗██║ ╚████║   ██║   ██║  ██║╚██████╗██║  ██║╚██████╔╝\n" +
+                    "╚═╝     ╚═╝ ╚═════╝   ╚═══╝  ╚═╝╚═╝     ╚═╝╚══════╝╚═╝  ╚═══╝   ╚═╝   ╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝ ╚═════╝ \n" +
+                    "                                                                                                       \n" +
+                    "██████╗ ███████╗    ███████╗███████╗████████╗ ██████╗  ██████╗ ██╗   ██╗███████╗                       \n" +
+                    "██╔══██╗██╔════╝    ██╔════╝██╔════╝╚══██╔══╝██╔═══██╗██╔═══██╗██║   ██║██╔════╝                       \n" +
+                    "██║  ██║█████╗      █████╗  ███████╗   ██║   ██║   ██║██║   ██║██║   ██║█████╗                         \n" +
+                    "██║  ██║██╔══╝      ██╔══╝  ╚════██║   ██║   ██║   ██║██║▄▄ ██║██║   ██║██╔══╝                         \n" +
+                    "██████╔╝███████╗    ███████╗███████║   ██║   ╚██████╔╝╚██████╔╝╚██████╔╝███████╗                       \n" +
+                    "╚═════╝ ╚══════╝    ╚══════╝╚══════╝   ╚═╝    ╚═════╝  ╚══▀▀═╝  ╚═════╝ ╚══════╝");
             System.out.println("[1] Registrar entrada");
             System.out.println("[2] Registrar saída");
             System.out.println("[3] Consultar histórico");
@@ -514,7 +477,6 @@ public class ProjetoPi {
         } while (escolha != 0);
     }
 
-    // Registra uma entrada (ehEntrada = true) ou uma saída (false)
     public static void movimentarEstoque(boolean ehEntrada) {
 
         if (produtos.isEmpty()) {
@@ -559,7 +521,7 @@ public class ProjetoPi {
 
     public static void listarMovimentacoes() {
 
-        System.out.println("\n===== HISTÓRICO DE MOVIMENTAÇÕES =====");
+        System.out.println("\n      HISTÓRICO DE MOVIMENTAÇÕES      ");
 
         if (movimentacoes.isEmpty()) {
             System.out.println("Nenhuma movimentação registrada.");
@@ -572,9 +534,7 @@ public class ProjetoPi {
     }
 
 
-    // =====================================================
-    // EXPORTAR CSV (manipulação de arquivos)
-    // =====================================================
+//exporta o csv
     public static void exportarCSV() {
 
         if (produtos.isEmpty()) {
@@ -614,4 +574,55 @@ public class ProjetoPi {
             System.out.println("Erro ao exportar CSV: " + e.getMessage());
         }
     }
+
+    public static void main(String[] args) {
+
+        int escolha;
+
+        do {
+            System.out.println("+====================================================================================================================+\n" +
+                    "| ▄█████ ██ ▄█████ ██████ ██████ ██▄  ▄██ ▄████▄   ████▄  ██████   ██████ ▄█████ ██████ ▄████▄ ▄█████▄ ██  ██ ██████ |\n" +
+                    "| ▀▀▀▄▄▄ ██ ▀▀▀▄▄▄   ██   ██▄▄   ██ ▀▀ ██ ██▄▄██   ██  ██ ██▄▄     ██▄▄   ▀▀▀▄▄▄   ██   ██  ██ ██ ▄ ██ ██  ██ ██▄▄   |\n" +
+                    "| █████▀ ██ █████▀   ██   ██▄▄▄▄ ██    ██ ██  ██   ████▀  ██▄▄▄▄   ██▄▄▄▄ █████▀   ██   ▀████▀ ▀█████▀ ▀████▀ ██▄▄▄▄ |\n" +
+                    "+====================================================================================================================+\n" +
+                    "| Início                                                                                                             |\n" +
+                    "+--------------------------------------------------------------------------------------------------------------------+\n" +
+                    "|                                                                                                                    |\n" +
+                    "|   [1] Dashboard                                                                                                    |\n" +
+                    "|   [2] Gerenciamento de produtos                                                                                    |\n" +
+                    "|   [3] Movimentações de estoque                                                                                     |\n" +
+                    "|   [4] Exportar CSV                                                                                                |\n" +
+                    "|   [0] Sair                                                                                                         |\n" +
+                    "|                                                                                                                    |\n" +
+                    "+--------------------------------------------------------------------------------------------------------------------+\n" +
+                    " Escolha uma opção: ");
+
+
+            escolha = lerInteiro("\nEscolha: ");
+
+            switch (escolha) {
+                case 1:
+                    telaDashboard();
+                    break;
+                case 2:
+                    telaMenuProdutos();
+                    break;
+                case 3:
+                    telaMenuMovimentacoes();
+                    break;
+                case 4:
+                    exportarCSV();
+                    break;
+                case 0:
+                    System.out.println("Encerrando sistema...");
+                    break;
+                default:
+                    System.out.println("Opção inválida!");
+            }
+
+        } while (escolha != 0);
+
+        entrada.close();
+    }
 }
+
